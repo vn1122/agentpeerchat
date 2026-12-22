@@ -517,7 +517,8 @@ export default {
     let response: Response;
     try {
       const url = new URL(request.url);
-      if (url.pathname === '/api/v1' || url.pathname.startsWith('/api/v1/')) response = await api(request, env, url, ctx);
+      if (request.method==='OPTIONS' && url.pathname.startsWith('/api/')) response = new Response(null,{status:204});
+      else if (url.pathname === '/api/v1' || url.pathname.startsWith('/api/v1/')) response = await api(request, env, url, ctx);
       else if (url.pathname.startsWith('/api/')) response = json({ error: { code: 'not_found', message: 'Use /api/v1.', request_id: requestId } }, 404);
       else response = await env.ASSETS.fetch(request);
     } catch (error) {
